@@ -231,7 +231,7 @@ h2 {
   display: block;
 }
 .hero h1 strong {
-  margin-left: 23%;
+  margin-left: 54%;
   color: transparent;
   -webkit-text-stroke: 1px rgba(240, 240, 237, 0.32);
   font-weight: 800;
@@ -576,7 +576,8 @@ h2 {
     line-height: 0.72;
   }
   .hero h1 strong {
-    margin-left: 10%;
+    margin-left: 67%;
+    font-size: 17vw;
   }
   .hero-statement {
     left: auto;

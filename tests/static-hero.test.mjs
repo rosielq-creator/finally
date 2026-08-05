@@ -14,7 +14,8 @@ assert.match(css, /\.hero h1\s*{[^}]*font-family:\s*Arial, Helvetica, sans-serif
 assert.match(css, /\.hero-statement\s*{[^}]*font-family:\s*Arial, Helvetica, sans-serif[^}]*font-size:\s*18px[^}]*font-weight:\s*600/s, "hero statement must use the larger reference typography");
 assert.match(css, /\.hero-copy\s*{[^}]*top:\s*38\.5%[^}]*left:\s*9\.5%/s, "hero title must follow the desktop reference position");
 assert.match(css, /\.hero-seed\s*{[^}]*top:\s*4%[^}]*left:\s*46\.5%[^}]*width:\s*43%/s, "supplied square seed image must place the visible closed seed above the Tomato O");
-assert.match(css, /\.hero h1 strong\s*{[^}]*margin-left:\s*23%/s, "Tomato must begin below the en of Green");
+assert.match(css, /\.hero h1 strong\s*{[^}]*margin-left:\s*54%/s, "Tomato must begin below the en of Green on desktop");
+assert.match(css, /@media[^}]*[\s\S]*?\.hero h1 strong\s*{[^}]*margin-left:\s*67%[^}]*font-size:\s*17vw/s, "Tomato must begin below the en of Green and remain in-frame on mobile");
 assert.match(css, /\.hero-statement\s*{[^}]*left:\s*46\.5%[^}]*top:\s*64%[^}]*bottom:\s*auto/s, "brand statement must sit directly below the to of Tomato instead of to its right");
 
 console.log("static hero reference contract passed");
