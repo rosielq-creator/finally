@@ -194,9 +194,9 @@ h2 {
 .hero-seed {
   position: absolute;
   z-index: 3;
-  top: 4%;
-  left: 46.5%;
-  width: 43%;
+  top: 14%;
+  left: 50%;
+  width: 34%;
   height: auto;
   display: block;
   object-fit: contain;
@@ -232,6 +232,7 @@ h2 {
 }
 .hero h1 strong {
   margin-left: 54%;
+  transform: translateY(32px);
   color: transparent;
   -webkit-text-stroke: 1px rgba(240, 240, 237, 0.32);
   font-weight: 800;
@@ -241,7 +242,7 @@ h2 {
   z-index: 4;
   left: 46.5%;
   right: auto;
-  top: 64%;
+  top: 71%;
   bottom: auto;
   max-width: 360px;
   font-family: Arial, Helvetica, sans-serif;
@@ -562,9 +563,9 @@ h2 {
     min-height: 780px;
   }
   .hero-seed {
-    top: 16%;
-    left: 35%;
-    width: 68%;
+    top: 17%;
+    left: 48%;
+    width: 44%;
   }
   .hero-copy {
     top: 23%;
@@ -578,11 +579,12 @@ h2 {
   .hero h1 strong {
     margin-left: 67%;
     font-size: 17vw;
+    transform: translateY(18px);
   }
   .hero-statement {
     left: auto;
     right: 18px;
-    top: 40.5%;
+    top: 45%;
     bottom: auto;
     max-width: 230px;
     font-size: 15px;
