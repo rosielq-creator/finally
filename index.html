@@ -10,10 +10,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="v2.css?v=20260805-color">
+  <link rel="stylesheet" href="v2.css?v=20260805-plant-restored">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <canvas class="plant-canvas" data-plant-canvas aria-hidden="true"></canvas>
   <header class="site-header" data-header>
     <a class="brand" href="#top" aria-label="GreenTomato home"><span class="brand-dot"></span><span>GreenTomato</span></a>
     <nav class="desktop-nav" aria-label="Primary navigation">
@@ -27,6 +28,7 @@
 
   <main id="main">
     <section class="panel panel-dark hero" id="top" data-panel>
+      <div class="scene-slot scene-hero" data-scene="seed"></div>
       <div class="panel-inner">
         <div class="section-meta"><span>01</span><span>AI CREATIVE STUDIO</span></div>
         <div class="hero-copy reveal">
@@ -38,6 +40,7 @@
     </section>
 
     <section class="panel panel-light about" id="about" data-panel>
+      <div class="scene-slot scene-sprout" data-scene="sprout"></div>
       <div class="panel-inner">
         <div class="section-meta"><span>02</span><span>ABOUT US</span></div>
         <div class="copy-block reveal">
@@ -48,6 +51,7 @@
     </section>
 
     <section class="panel panel-dark artists" id="artists" data-panel>
+      <div class="scene-slot scene-branch" data-scene="branch"></div>
       <div class="panel-inner">
         <div class="section-meta"><span>03</span><span>ARTISTS</span></div>
         <div class="copy-block reveal">
@@ -66,6 +70,7 @@
     </section>
 
     <section class="panel panel-light work" id="work" data-panel>
+      <div class="scene-slot scene-flower" data-scene="flower"></div>
       <div class="panel-inner">
         <div class="section-meta"><span>04</span><span>WORK</span></div>
         <div class="copy-block reveal">
@@ -83,6 +88,7 @@
     </section>
 
     <section class="panel panel-dark brands" id="brands" data-panel>
+      <div class="scene-slot scene-crystal" data-scene="crystal"></div>
       <div class="panel-inner">
         <div class="section-meta"><span>05</span><span>BRANDS &amp; SERVICES</span></div>
         <div class="brand-columns">
@@ -99,6 +105,7 @@
     </section>
 
     <section class="panel panel-light contact" id="contact" data-panel>
+      <div class="scene-slot scene-contact" data-scene="contact"></div>
       <div class="panel-inner">
         <div class="section-meta"><span>06</span><span>CONTACT</span></div>
         <div class="contact-grid">
@@ -116,6 +123,6 @@
   </main>
 
   <footer class="site-footer"><strong>GreenTomato</strong><div><span>GET HERE NOW</span><span>© GREENTOMATO 2026</span></div></footer>
-  <script type="module" src="app.bundle.js?v=20260805-color"></script>
+  <script type="module" src="app.bundle.js?v=20260805-plant-restored"></script>
 </body>
 </html>
