@@ -241,7 +241,8 @@ h2 {
   z-index: 4;
   left: 58.5%;
   right: auto;
-  bottom: 13%;
+  top: 69%;
+  bottom: auto;
   font-family: Arial, Helvetica, sans-serif;
   font-size: 18px;
   font-weight: 600;
@@ -579,7 +580,8 @@ h2 {
   .hero-statement {
     left: 18px;
     right: auto;
-    bottom: 18.5%;
+    top: 54%;
+    bottom: auto;
     font-size: 15px;
   }
   .hero-link {
