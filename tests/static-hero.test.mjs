@@ -10,5 +10,8 @@ assert.match(html, /class="hero-copy hero-static"/, "hero typography must use th
 assert.match(css, /\.hero-seed\s*{[^}]*animation:\s*none/s, "hero seed must have no animation");
 assert.match(css, /\.hero-static\s*{[^}]*transition:\s*none/s, "hero typography must have no reveal animation");
 assert.match(css, /\.hero-statement\.hero-static\s*{[^}]*transition:\s*none/s, "hero statement must have no reveal animation");
+assert.match(css, /\.hero h1\s*{[^}]*font-family:\s*Arial, Helvetica, sans-serif/s, "hero title must use the reference grotesk font stack");
+assert.match(css, /\.hero-statement\s*{[^}]*font-family:\s*Arial, Helvetica, sans-serif[^}]*font-size:\s*18px[^}]*font-weight:\s*600/s, "hero statement must use the larger reference typography");
+assert.match(css, /\.hero-copy\s*{[^}]*top:\s*38\.5%[^}]*left:\s*9\.5%/s, "hero title must follow the desktop reference position");
 
 console.log("static hero reference contract passed");
