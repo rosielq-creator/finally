@@ -11,6 +11,11 @@ assert.match(css, /\.plant-canvas\s*\{/, "the plant canvas must be positioned by
 assert.match(css, /\.scene-hero\s*\{/, "desktop plant placement must be present");
 assert.match(source, /function initPlant\(/, "the plant renderer must initialize");
 assert.match(source, /from "three"/, "the plant renderer must use Three.js");
+assert.match(source, /createClosedSeedGeometry/, "the closed seed must use dedicated parametric geometry");
+assert.match(source, /seedSilver/, "the closed seed must use a dedicated silver material");
+assert.match(source, /metalness:\s*1/, "the closed seed must render as metal");
+assert.doesNotMatch(source, /const seedShell = new THREE\.Mesh\(new THREE\.SphereGeometry/, "the old ellipsoid seed must be removed");
+assert.doesNotMatch(source, /const slit = new THREE\.Mesh/, "the closed seed must not contain an open slit");
 assert.match(
   source,
   /renderer\.setViewport\(rect\.left, window\.innerHeight - rect\.bottom, rect\.width, rect\.height\)/,

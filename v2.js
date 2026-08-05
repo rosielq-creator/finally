@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { createClosedSeedGeometry } from "./seed-geometry.mjs";
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -110,7 +111,7 @@ function orientLeaf(leaf, position, rotation, scale = 1) {
 }
 
 function createWorld(materials) {
-  const { chrome, softChrome, darkChrome, crystal } = materials;
+  const { chrome, softChrome, darkChrome, crystal, seedSilver } = materials;
   const world = new THREE.Group();
 
   const stem = makeStem([[-.2,-4.6,0],[-.5,-2.8,.1],[.35,-1.1,0],[-.15,.8,.25],[.5,2.9,0],[.2,5.2,.1]], .115, chrome);
@@ -149,15 +150,9 @@ function createWorld(materials) {
   });
 
   const seed = new THREE.Group();
-  const seedShell = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 32), chrome);
-  seedShell.scale.set(1.65,.72,.68);
-  seedShell.rotation.z = -.42;
+  const seedShell = new THREE.Mesh(createClosedSeedGeometry(), seedSilver);
+  seedShell.rotation.set(.08,-.12,-.42);
   seed.add(seedShell);
-  const slit = new THREE.Mesh(new THREE.TorusGeometry(1.05,.045,12,80,Math.PI), darkChrome);
-  slit.scale.set(1.2,.46,.55);
-  slit.rotation.set(.3,.15,2.75);
-  slit.position.z = .62;
-  seed.add(slit);
 
   return { world, flower, crystalBranch, seed };
 }
@@ -234,7 +229,8 @@ function initPlant() {
     const softChrome = new THREE.MeshPhysicalMaterial({ color:0xe1e3e1,metalness:.72,roughness:.19,clearcoat:1,side:THREE.DoubleSide });
     const darkChrome = new THREE.MeshPhysicalMaterial({ color:0x555a58,metalness:.94,roughness:.12,clearcoat:1,side:THREE.DoubleSide });
     const crystal = new THREE.MeshPhysicalMaterial({ color:0xe8ebea,metalness:.25,roughness:.08,transmission:.25,thickness:1.1,clearcoat:1,side:THREE.DoubleSide });
-    const materials = { chrome, softChrome, darkChrome, crystal };
+    const seedSilver = new THREE.MeshPhysicalMaterial({ color:0xd2d6d5,metalness:1,roughness:.15,clearcoat:1,clearcoatRoughness:.06,envMapIntensity:1.15,side:THREE.DoubleSide });
+    const materials = { chrome, softChrome, darkChrome, crystal, seedSilver };
     const cameras = slots.map(() => {
       const camera = new THREE.PerspectiveCamera(31, 1, .1, 100);
       camera.position.set(0,0,16);
@@ -283,7 +279,7 @@ function initPlant() {
     window.addEventListener("resize", resize, { passive: true });
     window.addEventListener("pagehide", () => {
       renderer.setAnimationLoop(null);
-      materials.chrome.dispose();materials.softChrome.dispose();materials.darkChrome.dispose();materials.crystal.dispose();
+      materials.chrome.dispose();materials.softChrome.dispose();materials.darkChrome.dispose();materials.crystal.dispose();materials.seedSilver.dispose();
       environment.dispose();pmrem.dispose();renderer.dispose();
     }, { once:true });
   } catch (error) {
