@@ -239,10 +239,11 @@ h2 {
 .hero-statement {
   position: absolute;
   z-index: 4;
-  left: 58.5%;
+  left: 46.5%;
   right: auto;
-  top: 69%;
+  top: 64%;
   bottom: auto;
+  max-width: 360px;
   font-family: Arial, Helvetica, sans-serif;
   font-size: 18px;
   font-weight: 600;
@@ -578,10 +579,11 @@ h2 {
     margin-left: 10%;
   }
   .hero-statement {
-    left: 18px;
-    right: auto;
-    top: 54%;
+    left: auto;
+    right: 18px;
+    top: 40.5%;
     bottom: auto;
+    max-width: 230px;
     font-size: 15px;
   }
   .hero-link {
