@@ -194,9 +194,9 @@ h2 {
 .hero-seed {
   position: absolute;
   z-index: 3;
-  top: 18.5%;
-  left: 55.5%;
-  width: 28%;
+  top: 4%;
+  left: 46.5%;
+  width: 43%;
   height: auto;
   display: block;
   object-fit: contain;
@@ -560,9 +560,9 @@ h2 {
     min-height: 780px;
   }
   .hero-seed {
-    top: 27%;
-    left: 44%;
-    width: 54%;
+    top: 16%;
+    left: 35%;
+    width: 68%;
   }
   .hero-copy {
     top: 23%;
