@@ -8,12 +8,12 @@ const profiles = {
       ["assets/profiles/noah/cafe-portrait.png", "Noah seated in a warm cafe interior"]
     ],
     headline: "An independent eye,<br><em>always in motion.</em>",
-    bio: "Noah Jae is a Chinese–Korean fashion and lifestyle creator with a quiet, art-led point of view. His visual world moves through menswear, city culture, travel, photography and considered everyday spaces.",
+    bio: "Noah Jae is a Chinese-Korean fashion and lifestyle creator with a quiet, art-led point of view. His visual world moves through menswear, city culture, travel, photography and considered everyday spaces.",
     headlineZh: "獨立視角，<br><em>始終流動。</em>",
     bioZh: "Noah Jae 是一位中韓混血的時尚與生活風格創作者，以安靜而富藝術感的視角建立個人世界。他的影像穿梭於男裝、城市文化、旅遊、攝影與經過細緻思考的日常空間。",
     facts: [
       ["Age", "27"],
-      ["Heritage", "Chinese–Korean"],
+      ["Heritage", "Chinese-Korean"],
       ["Focus", "Fashion / Art / Travel / Photography"],
       ["Platform", "Instagram"]
     ],
@@ -91,7 +91,7 @@ if (!profile) {
   location.replace("index.html#artists");
 } else {
   document.body.dataset.artist = key;
-  document.title = `${profile.label} — GTAI`;
+  document.title = `${profile.label} - GTAI`;
 
   const wordmark = document.querySelector(".profile-wordmark");
   wordmark.innerHTML = Array.from({ length: 4 }, () => `<span>${profile.name}</span>`).join("");

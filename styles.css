@@ -146,7 +146,7 @@ img { display: block; max-width: 100%; }
 .talent-name em { color: transparent; -webkit-text-stroke: 1.2px var(--ink); font-style: italic; }
 .ooona-name { font-size: clamp(6rem, 17vw, 18rem); }
 .talent-figure { position: absolute; left: 50%; bottom: -2%; z-index: 4; width: min(38vw, 640px); height: 88%; margin: 0; transform: translateX(-50%); pointer-events: none; filter: contrast(1.03); }
-.talent-figure img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; mix-blend-mode: multiply; filter: saturate(.25) contrast(1.08); }
+.talent-figure img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; mix-blend-mode: multiply; filter: saturate(1) contrast(1.08); }
 .mario-figure { width: min(42vw, 650px); }
 .noah-figure { width: min(46vw, 720px); bottom: -5%; }
 .ooona-figure { width: min(39vw, 600px); }
@@ -184,7 +184,7 @@ img { display: block; max-width: 100%; }
 .talent-figure { top: 12%; right: 4.5vw; bottom: auto; left: auto; z-index: 8; width: min(45vw, 720px); height: 76%; transform: rotate(1.2deg); filter: none; isolation: isolate; }
 .talent-figure::before { content: ""; position: absolute; inset: -18px 22px 20px -18px; z-index: -1; border: 1px solid color-mix(in srgb, var(--accent) 80%, white); background: color-mix(in srgb, var(--accent) 13%, var(--paper)); transform: rotate(-3deg); }
 .talent-figure::after { content: ""; position: absolute; right: -4%; bottom: 12%; z-index: 2; width: 30%; height: 2px; background: var(--accent); box-shadow: 0 7px 0 color-mix(in srgb, var(--accent) 40%, transparent); }
-.talent-figure img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 36%; clip-path: polygon(4% 0, 100% 2%, 96% 94%, 0 100%); mix-blend-mode: normal; filter: saturate(.5) contrast(1.04); background: #e5e4df; }
+.talent-figure img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 36%; clip-path: polygon(4% 0, 100% 2%, 96% 94%, 0 100%); mix-blend-mode: normal; filter: saturate(1) contrast(1.04); background: #e5e4df; }
 .talent-figure figcaption { position: absolute; right: 1%; bottom: -27px; z-index: 3; font: 700 .48rem var(--mono); letter-spacing: .12em; }
 .mario-figure, .noah-figure { width: min(45vw, 720px); bottom: auto; }
 .mario-figure img { object-position: 50% 35%; }
@@ -231,7 +231,7 @@ img { display: block; max-width: 100%; }
 .profile-shot::before { content: ""; position: absolute; inset: -16px 20px 18px -16px; z-index: -1; border: 1px solid var(--gt-green); background: rgba(0,167,93,.07); transform: rotate(-2.5deg); }
 .profile-shot.is-active { opacity: 1; transform: translateX(0) perspective(900px) rotateY(0) rotate(1.2deg) scale(1); }
 .profile-objects { z-index: 6; }
-.profile-shot img { width: 100%; height: 100%; object-fit: cover; object-position: center 38%; clip-path: polygon(3% 0, 100% 2%, 97% 96%, 0 100%); mix-blend-mode: normal; filter: saturate(.45) contrast(1.05); background: #e4e3df; }
+.profile-shot img { width: 100%; height: 100%; object-fit: cover; object-position: center 38%; clip-path: polygon(3% 0, 100% 2%, 97% 96%, 0 100%); mix-blend-mode: normal; filter: saturate(1) contrast(1.05); background: #e4e3df; }
 .profile-gallery-controls { position: absolute; right: 5vw; bottom: 7%; z-index: 12; display: flex; align-items: center; gap: 12px; }
 .profile-gallery-controls span { min-width: 58px; text-align: center; font: 700 .6rem var(--mono); }
 .scroll-cue { position: absolute; left: 5vw; bottom: 8%; z-index: 10; display: flex; width: 220px; justify-content: space-between; padding-bottom: .65rem; border-bottom: 1px solid; text-transform: uppercase; font: 700 .58rem var(--mono); letter-spacing: .11em; }
@@ -328,7 +328,7 @@ img { display: block; max-width: 100%; }
 .portfolio-item { margin: 0; }
 .portfolio-item:nth-child(2) { margin-top: 11vw; }
 .portfolio-item:nth-child(3) { grid-column: 1; width: 76%; margin-top: -5vw; margin-left: 11vw; }
-.portfolio-item img { width: 100%; height: min(72vw, 920px); object-fit: cover; filter: saturate(.65); }
+.portfolio-item img { width: 100%; height: min(72vw, 920px); object-fit: cover; filter: saturate(1); }
 .item-wide img { height: min(56vw, 700px); }
 .portfolio-item figcaption { display: flex; justify-content: space-between; padding-top: .85rem; border-top: 1px solid #111; font: 700 .56rem var(--mono); letter-spacing: .1em; text-transform: uppercase; }
 .inquiry-section { color: #123228; background: #dcece3; }
@@ -432,7 +432,7 @@ img { display: block; max-width: 100%; }
   .sound-button #soundLabel { display: none; }
   .talent-kicker { width: 13ch; font-size: .48rem; }
   .talent-name, .ooona-name { font-size: 26vw; }
-  .talent-figure img { filter: saturate(.55) contrast(1.03); }
+  .talent-figure img { filter: saturate(1) contrast(1.03); }
   .talent-meta { width: 50vw; }
   .profile-link { font-size: .52rem; }
   .glass-fragment { backdrop-filter: none; }
@@ -626,7 +626,7 @@ body { background: var(--paper); }
 .guide-maya { left: 49%; bottom: 0; --guide-accent: #c99c00; }
 .guide-portrait { position: relative; display: grid; width: 100%; height: 100%; place-items: end center; overflow: hidden; border-bottom: 2px solid var(--guide-accent); filter: drop-shadow(0 13px 12px rgba(0,61,49,.16)); transition: transform 180ms ease, filter 180ms ease; }
 .guide-portrait::after { content: ""; position: absolute; right: 8%; bottom: 0; left: 8%; height: 20%; z-index: -1; border-radius: 50%; background: color-mix(in srgb, var(--guide-accent) 16%, transparent); filter: blur(12px); }
-.guide-portrait img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; filter: saturate(.72) contrast(1.03); }
+.guide-portrait img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; filter: saturate(1) contrast(1.03); }
 .guide-label { position: absolute; bottom: 10%; left: 85%; display: grid; width: max-content; padding: 7px 9px; border: 1px solid color-mix(in srgb, var(--guide-accent) 70%, white); color: var(--ink); background: rgba(251,253,251,.9); opacity: 0; transform: translateX(-8px); transition: opacity 150ms ease, transform 180ms var(--ease-out); }
 .guide-label b, .guide-label small { font: 700 .49rem/1.35 var(--mono); letter-spacing: .11em; }
 .guide-label small { color: var(--guide-accent); font-size: .38rem; }

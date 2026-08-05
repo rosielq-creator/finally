@@ -2,17 +2,16 @@
   "name": "gtai-3d-comp-web",
   "private": true,
   "scripts": {
-    "build:three": "esbuild v2.js --bundle --format=esm --minify --outfile=app.bundle.js",
+    "build:client": "esbuild v2.js --bundle --format=esm --minify --outfile=app.bundle.js",
     "sync:site": "sh scripts/sync-site.sh",
-    "build": "npm run build:three && npm run sync:site && next build",
+    "build": "npm run build:client && npm run sync:site && next build",
     "build:sites": "npm run build && opennextjs-cloudflare build",
     "dev": "npm run sync:site && next dev"
   },
   "dependencies": {
     "next": "16.3.0",
     "react": "19.2.4",
-    "react-dom": "19.2.4",
-    "three": "0.170.0"
+    "react-dom": "19.2.4"
   },
   "devDependencies": {
     "@opennextjs/cloudflare": "1.20.2",
