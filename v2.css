@@ -277,9 +277,10 @@ h2 {
   min-height: 1050px;
 }
 .scene-branch {
-  right: -1%;
+  right: auto;
+  left: 0;
   top: 0;
-  width: 65%;
+  width: 100%;
   height: 100%;
 }
 .artists .copy-block {
@@ -608,9 +609,10 @@ h2 {
     min-height: 1050px;
   }
   .scene-branch {
-    right: -38%;
+    right: -15%;
+    left: auto;
     top: 28%;
-    width: 130%;
+    width: 135%;
     height: 72%;
   }
   .artists .copy-block {

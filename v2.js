@@ -7,12 +7,12 @@ const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
 const growthConnection = {
   id: "about-artists-growth",
   desktop: {
-    sproutExit: { scale: .9, x: -.15, y: -1.8, rotation: -.16 },
-    branchEntry: { scale: 1.08, x: -.45, y: 2.85, rotation: .1 },
+    sproutExit: { scale: .88, x: -.35, y: -1.72, rotation: -.16 },
+    branchEntry: { scale: .98, x: 2.55, y: 3.05, rotation: .08 },
   },
   mobile: {
-    sproutExit: { scale: .88, x: -.25, y: -1.65, rotation: -.14 },
-    branchEntry: { scale: 1.16, x: -.85, y: 2.65, rotation: .12 },
+    sproutExit: { scale: .82, x: -.15, y: -1.72, rotation: -.14 },
+    branchEntry: { scale: .94, x: .9, y: 3.18, rotation: .08 },
   },
 };
 
@@ -163,14 +163,14 @@ function createWorld(materials) {
   const leftExtension = new THREE.Group();
   leftExtension.name = "leftExtension";
   leftExtension.add(makeStem([
-    [.1, 3.9, .05], [-1.4, 3.35, .12], [-3.15, 2.7, .02], [-4.8, 1.55, .2], [-6.2, .75, .08],
-  ], .18, chrome));
+    [.05, 3.7, .05], [-.8, 3.25, .12], [-1.7, 2.75, .02], [-2.55, 1.85, .2], [-3.35, 1.15, .08],
+  ], .22, chrome));
   leftExtension.add(makeStem([
-    [-2.65, 2.9, .05], [-3.35, 3.8, .16], [-4.15, 4.45, .02],
-  ], .12, softChrome));
-  leftExtension.add(orientLeaf(new THREE.Mesh(createLeafGeometry(2.45, .92), softChrome), [-3.4, 3.55, .08], [.12, .28, -1.08], .88));
-  leftExtension.add(orientLeaf(new THREE.Mesh(createLeafGeometry(2.7, 1), chrome), [-4.75, 1.55, .12], [-.18, -.2, -1.38], .92));
-  leftExtension.add(orientLeaf(new THREE.Mesh(createLeafGeometry(2.2, .82), darkChrome), [-5.85, .8, .06], [.14, .1, -1.16], .78));
+    [-1.55, 2.85, .05], [-2.05, 3.55, .16], [-2.65, 4.15, .02],
+  ], .14, softChrome));
+  leftExtension.add(orientLeaf(new THREE.Mesh(createLeafGeometry(2.2, .82), softChrome), [-2.1, 3.5, .08], [.12, .28, -1.08], .8));
+  leftExtension.add(orientLeaf(new THREE.Mesh(createLeafGeometry(2.5, .92), chrome), [-2.62, 1.82, .12], [-.18, -.2, -1.38], .86));
+  leftExtension.add(orientLeaf(new THREE.Mesh(createLeafGeometry(2.05, .76), darkChrome), [-3.3, 1.12, .06], [.14, .1, -1.16], .72));
 
   const seed = new THREE.Group();
   const seedShell = new THREE.Mesh(createClosedSeedGeometry(), seedSilver);
@@ -210,6 +210,7 @@ function sceneFor(kind, environment, materials) {
     group.rotation.z = connectionMode.sproutExit.rotation;
   } else if (kind === "branch") {
     parts.flower.visible = false;
+    parts.leftExtension.scale.x = window.matchMedia("(max-width: 767px)").matches ? .55 : 1;
     group.add(parts.world);
     group.add(parts.leftExtension);
     group.userData.growthConnection = growthConnection.id;
