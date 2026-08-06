@@ -4,6 +4,17 @@ import { createClosedSeedGeometry } from "./seed-geometry.mjs";
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+const growthConnection = {
+  id: "about-artists-growth",
+  desktop: {
+    sproutExit: { scale: .9, x: -.15, y: -1.8, rotation: -.16 },
+    branchEntry: { scale: 1.08, x: -.45, y: 2.85, rotation: .1 },
+  },
+  mobile: {
+    sproutExit: { scale: .88, x: -.25, y: -1.65, rotation: -.14 },
+    branchEntry: { scale: 1.16, x: -.85, y: 2.65, rotation: .12 },
+  },
+};
 
 function initInterface() {
   const header = document.querySelector("[data-header]");
@@ -149,12 +160,24 @@ function createWorld(materials) {
     crystalBranch.add(leaf);
   });
 
+  const leftExtension = new THREE.Group();
+  leftExtension.name = "leftExtension";
+  leftExtension.add(makeStem([
+    [.1, 3.9, .05], [-1.4, 3.35, .12], [-3.15, 2.7, .02], [-4.8, 1.55, .2], [-6.2, .75, .08],
+  ], .18, chrome));
+  leftExtension.add(makeStem([
+    [-2.65, 2.9, .05], [-3.35, 3.8, .16], [-4.15, 4.45, .02],
+  ], .12, softChrome));
+  leftExtension.add(orientLeaf(new THREE.Mesh(createLeafGeometry(2.45, .92), softChrome), [-3.4, 3.55, .08], [.12, .28, -1.08], .88));
+  leftExtension.add(orientLeaf(new THREE.Mesh(createLeafGeometry(2.7, 1), chrome), [-4.75, 1.55, .12], [-.18, -.2, -1.38], .92));
+  leftExtension.add(orientLeaf(new THREE.Mesh(createLeafGeometry(2.2, .82), darkChrome), [-5.85, .8, .06], [.14, .1, -1.16], .78));
+
   const seed = new THREE.Group();
   const seedShell = new THREE.Mesh(createClosedSeedGeometry(), seedSilver);
   seedShell.rotation.set(.08,-.12,-.42);
   seed.add(seedShell);
 
-  return { world, flower, crystalBranch, seed };
+  return { world, flower, crystalBranch, seed, leftExtension };
 }
 
 function sceneFor(kind, environment, materials) {
@@ -173,6 +196,7 @@ function sceneFor(kind, environment, materials) {
 
   const group = new THREE.Group();
   const parts = createWorld(materials);
+  const connectionMode = window.matchMedia("(max-width: 767px)").matches ? growthConnection.mobile : growthConnection.desktop;
   if (kind === "seed") {
     group.add(parts.seed);
     group.scale.setScalar(1.25);
@@ -180,15 +204,18 @@ function sceneFor(kind, environment, materials) {
   } else if (kind === "sprout") {
     parts.flower.visible = false;
     group.add(parts.world);
-    group.scale.setScalar(.78);
-    group.position.y = -1.1;
-    group.rotation.z = -.22;
+    group.userData.growthConnection = growthConnection.id;
+    group.scale.setScalar(connectionMode.sproutExit.scale);
+    group.position.set(connectionMode.sproutExit.x, connectionMode.sproutExit.y, 0);
+    group.rotation.z = connectionMode.sproutExit.rotation;
   } else if (kind === "branch") {
     parts.flower.visible = false;
     group.add(parts.world);
-    group.scale.setScalar(.78);
-    group.position.y = -.3;
-    group.rotation.z = .12;
+    group.add(parts.leftExtension);
+    group.userData.growthConnection = growthConnection.id;
+    group.scale.setScalar(connectionMode.branchEntry.scale);
+    group.position.set(connectionMode.branchEntry.x, connectionMode.branchEntry.y, 0);
+    group.rotation.z = connectionMode.branchEntry.rotation;
   } else if (kind === "flower") {
     group.add(parts.flower);
     group.scale.setScalar(1.38);
