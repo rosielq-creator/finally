@@ -293,11 +293,24 @@ h2 {
   object-fit: cover;
   object-position: center;
 }
+.scene-vine-connector {
+  top: -360px;
+  right: 20%;
+  z-index: 6;
+  width: 100%;
+  height: auto;
+  clip-path: inset(40% 52% 0 0);
+  transform: translateX(40%);
+  transform-origin: 42% 15%;
+}
 .about .copy-block {
   margin-top: 11vh;
 }
 .artists {
   min-height: 1050px;
+}
+.panel.artists {
+  overflow: visible;
 }
 .scene-branch {
   right: auto;
