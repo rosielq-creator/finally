@@ -270,6 +270,29 @@ h2 {
   width: 65%;
   height: 98%;
 }
+.scene-photo {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+.scene-sprout-photo {
+  top: 0;
+  right: 0;
+  width: 74%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.scene-branch-photo {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
 .about .copy-block {
   margin-top: 11vh;
 }
