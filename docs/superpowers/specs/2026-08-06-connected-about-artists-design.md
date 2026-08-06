@@ -39,19 +39,26 @@ The following must remain pixel-equivalent to commit `83d5b77`, except where sec
 
 No global layout rule may be changed to achieve the plant connection. New styling must be scoped to the section 02/03 plant layer.
 
-## Implementation approach
+## Approved unified-image approach
 
-Use one page-coordinate plant overlay spanning sections 02 and 03, with section-specific anchor data for desktop and mobile. Reuse the existing site rendering pattern where practical, but isolate new plant geometry and styles from global panel layout. Source assets should have alpha transparency or an exact section-background treatment so image bounds are invisible.
+- Generate one tall transparent PNG that contains the complete plant across sections 02 and 03.
+- Preserve the supplied section-02 seedling and section-03 vine in shape, color, photographic texture, and visual identity.
+- Regenerate only the growth structure between them so the seedling and vine read as one naturally grown plant. Do not add a separate connector line, SVG branch, CSS stem, or detached patch asset.
+- Position the PNG once in a page-coordinate overlay spanning both sections. The section boundary passes through the continuous plant rather than dividing two plant assets.
+- Preserve the established card composition and use layer ordering so selected leaves and branches pass in front of or behind cards without hiding faces or names.
+- Desktop generation, integration, screenshot QA, correction, and deployment are the current delivery scope. Mobile adaptation is explicitly deferred to a later pass.
+- Keep the unified plant asset and its positioning isolated from all global layout rules and locked sections.
 
 ## Verification and acceptance
 
 1. Add regression checks that compare locked HTML/CSS geometry against the `83d5b77` baseline, especially all six panel heights and sections 01/04/05/06.
-2. Run the project locally and capture full-page desktop and mobile screenshots.
+2. Run the project locally and capture a full-page desktop screenshot plus a focused section-02/03 boundary screenshot. Mobile QA is deferred.
 3. Review the 02→03 boundary at full size: no gap, discontinuity, rectangular background, or accidental clipping.
 4. Confirm the section 03 vine is larger and includes the left branch.
 5. Confirm branch/card layering breaks the grid without hiding critical content.
-6. Perform at least one correction pass after screenshot review.
-7. Deploy only after tests and visual QA pass, then provide a cache-busted public preview URL and commit SHA.
+6. Confirm there is exactly one unified plant image in the section-02/03 overlay and no legacy connector element remains.
+7. Perform at least one correction pass after screenshot review.
+8. Deploy only after tests and visual QA pass, then provide a cache-busted public preview URL and commit SHA.
 
 ## Explicit non-goals
 
