@@ -12,8 +12,8 @@ assert.match(
 
 assert.match(
   css,
-  /\.scene-vine-connector\s*\{[\s\S]*?top:\s*-\d+px;[\s\S]*?right:\s*\d+%;[\s\S]*?z-index:\s*6;/,
-  'connector must extend above panel 3 and sit above the plant photo'
+  /\.scene-vine-connector\s*\{[\s\S]*?top:\s*-\d+px;[\s\S]*?right:\s*0;[\s\S]*?z-index:\s*6;[\s\S]*?clip-path:\s*inset\(35% 35% 0 50%\);[\s\S]*?transform:\s*none;/,
+  'connector must crop the central photographic stem so both ends overlap the source plants'
 );
 
 assert.match(

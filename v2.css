@@ -294,14 +294,13 @@ h2 {
   object-position: center;
 }
 .scene-vine-connector {
-  top: -360px;
-  right: 20%;
+  top: -300px;
+  right: 0;
   z-index: 6;
   width: 100%;
   height: auto;
-  clip-path: inset(40% 52% 0 0);
-  transform: translateX(40%);
-  transform-origin: 42% 15%;
+  clip-path: inset(35% 35% 0 50%);
+  transform: none;
 }
 .about .copy-block {
   margin-top: 11vh;
