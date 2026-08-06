@@ -277,30 +277,14 @@ h2 {
   pointer-events: none;
   user-select: none;
 }
-.scene-sprout-photo {
-  top: 0;
+.scene-plant-unified {
+  position: absolute;
+  top: -680px;
   right: 0;
-  width: 74%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-.scene-branch-photo {
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-.scene-vine-connector {
-  top: -300px;
-  right: 0;
-  z-index: 6;
-  width: 100%;
+  z-index: 4;
+  width: min(70vw, 1000px);
   height: auto;
-  clip-path: inset(35% 35% 0 50%);
-  transform: none;
+  pointer-events: none;
 }
 .about .copy-block {
   margin-top: 11vh;

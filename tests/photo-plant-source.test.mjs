@@ -3,8 +3,9 @@ import fs from "node:fs";
 
 const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
 
-assert.match(html, /class="scene-photo scene-sprout-photo"[^>]+src="assets\/growth\/sprout-alpha\.png"/, "screen 2 must use the supplied sprout photo");
-assert.match(html, /class="scene-photo scene-branch-photo"[^>]+src="assets\/growth\/branches-alpha\.png"/, "screen 3 must use the supplied vine photo");
+assert.equal((html.match(/scene-plant-unified/g) || []).length, 1, "screens 2 and 3 must share exactly one unified plant image");
+assert.match(html, /class="scene-photo scene-plant-unified"[^>]+src="assets\/growth\/plant-panels-2-3-unified\.png"/, "the unified plant must use the approved generated asset");
+assert.doesNotMatch(html, /scene-(?:sprout-photo|branch-photo|vine-connector)/, "legacy split plant and connector elements must be removed");
 assert.doesNotMatch(html, /data-scene="(?:sprout|branch)"/, "screens 2 and 3 must not render generated Three.js plants");
 
 console.log("photo plant source contract passed");

@@ -6,20 +6,17 @@ const css = fs.readFileSync(new URL('../v2.css', import.meta.url), 'utf8');
 
 assert.match(
   html,
-  /<section class="panel panel-dark artists"[\s\S]*?<img class="scene-photo scene-vine-connector" src="assets\/growth\/branches-alpha\.png"/,
-  'panel 3 must own a photographic vine connector'
+  /<section class="panel panel-dark artists"[\s\S]*?<img class="scene-photo scene-plant-unified" src="assets\/growth\/plant-panels-2-3-unified\.png"/,
+  'panel 3 must own the single unified cross-panel plant so it can extend upward across the boundary'
 );
 
 assert.match(
   css,
-  /\.scene-vine-connector\s*\{[\s\S]*?top:\s*-\d+px;[\s\S]*?right:\s*0;[\s\S]*?z-index:\s*6;[\s\S]*?clip-path:\s*inset\(35% 35% 0 50%\);[\s\S]*?transform:\s*none;/,
-  'connector must crop the central photographic stem so both ends overlap the source plants'
+  /\.scene-plant-unified\s*\{[\s\S]*?position:\s*absolute;[\s\S]*?z-index:\s*\d+;[\s\S]*?pointer-events:\s*none;/,
+  'the unified plant must be a scoped non-interactive overlay'
 );
 
-assert.match(
-  css,
-  /\.panel\.artists\s*\{[\s\S]*?overflow:\s*visible;/,
-  'panel 3 must reveal the connector across the panel boundary'
-);
+assert.doesNotMatch(html, /scene-vine-connector/, 'the artificial connector element must not remain');
+assert.doesNotMatch(css, /\.scene-vine-connector\s*\{/, 'connector-specific CSS must be removed');
 
-console.log('photo vine connector contract passed');
+console.log('unified photo plant contract passed');
