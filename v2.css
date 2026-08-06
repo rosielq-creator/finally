@@ -279,7 +279,7 @@ h2 {
 }
 .scene-plant-unified {
   position: absolute;
-  top: -680px;
+  top: -345px;
   right: 0;
   z-index: 4;
   width: min(70vw, 1000px);
