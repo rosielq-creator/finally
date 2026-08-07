@@ -33,8 +33,8 @@ for (const id of ["work", "brands", "contact"]) {
 assert.match(css, /\.work\s*\{[^}]*min-height:\s*1050px/s, "work height must remain 1050px");
 assert.match(css, /\.brands\s*\{[^}]*min-height:\s*920px/s, "brands height must remain 920px");
 assert.match(css, /\.contact\s*\{[^}]*min-height:\s*760px/s, "contact height must remain 760px");
-assert.match(css, /\.scene-plant-panels-4-6\s*\{[^}]*width:\s*50vw[^}]*height:\s*2730px[^}]*object-fit:\s*fill[^}]*pointer-events:\s*none/s, "desktop plant must use 50% of its previous horizontal footprint while preserving the 4–6 vertical sequence");
-assert.match(css, /@media \(max-width:\s*767px\)[\s\S]*?\.scene-plant-panels-4-6\s*\{[^}]*display:\s*block[^}]*width:\s*50vw[^}]*height:\s*2800px/s, "mobile plant must use one transparent half-width layer across panels 4–6");
+assert.match(css, /\.scene-plant-panels-4-6\s*\{[^}]*width:\s*100vw[^}]*height:\s*2730px[^}]*object-fit:\s*fill[^}]*transform:\s*translateX\(-50%\) scale\(\.5\)[^}]*transform-origin:\s*center center[^}]*pointer-events:\s*none/s, "desktop plant must shrink uniformly to 50% without changing its aspect ratio");
+assert.match(css, /@media \(max-width:\s*767px\)[\s\S]*?\.scene-plant-panels-4-6\s*\{[^}]*display:\s*block[^}]*width:\s*auto[^}]*height:\s*2800px[^}]*object-fit:\s*contain[^}]*transform:\s*translateX\(-50%\) scale\(\.5\)[^}]*transform-origin:\s*center center/s, "mobile plant must use its approved intrinsic-ratio layout before shrinking uniformly to 50%");
 
 for (const token of ["takoyaki.mp4", "octopus.mp4", "mgm-01.mp4", "koisea-landscape.mp4", "AI talent casting", "data-contact-form"]) {
   assert.match(html, new RegExp(token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), `existing content ${token} must remain`);

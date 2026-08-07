@@ -370,11 +370,12 @@ h2 {
   top: -190px;
   left: 50%;
   z-index: 2;
-  width: 50vw;
+  width: 100vw;
   max-width: none;
   height: 2730px;
   object-fit: fill;
-  transform: translateX(-50%);
+  transform: translateX(-50%) scale(.5);
+  transform-origin: center center;
   pointer-events: none;
 }
 .work .copy-block {
@@ -676,8 +677,11 @@ h2 {
     display: block;
     top: 0;
     left: 68%;
-    width: 50vw;
+    width: auto;
     height: 2800px;
+    object-fit: contain;
+    transform: translateX(-50%) scale(.5);
+    transform-origin: center center;
   }
   .work .copy-block {
     margin-top: 52px;
