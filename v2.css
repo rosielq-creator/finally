@@ -370,12 +370,12 @@ h2 {
   top: -190px;
   left: 50%;
   z-index: 2;
-  width: 100vw;
+  width: auto;
   max-width: none;
   height: 2730px;
-  object-fit: fill;
-  transform: translateX(-50%) scale(.5);
-  transform-origin: center center;
+  object-fit: contain;
+  transform: translateX(-50%);
+  transform-origin: center top;
   pointer-events: none;
 }
 .work .copy-block {
@@ -676,12 +676,12 @@ h2 {
   .scene-plant-panels-4-6 {
     display: block;
     top: 0;
-    left: 68%;
+    left: 62%;
     width: auto;
     height: 2800px;
     object-fit: contain;
-    transform: translateX(-50%) scale(.5);
-    transform-origin: center center;
+    transform: translateX(-50%);
+    transform-origin: center top;
   }
   .work .copy-block {
     margin-top: 52px;
