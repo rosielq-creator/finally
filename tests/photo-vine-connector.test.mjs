@@ -15,6 +15,11 @@ assert.match(
   /\.scene-plant-unified\s*\{[\s\S]*?position:\s*absolute;[\s\S]*?z-index:\s*\d+;[\s\S]*?pointer-events:\s*none;/,
   'the unified plant must be a scoped non-interactive overlay'
 );
+assert.match(
+  css,
+  /\.scene-plant-unified\s*\{[^}]*left:\s*62%;[^}]*width:\s*100vw;[^}]*height:\s*1520px;/s,
+  'panels 2–3 plant must move right while retaining its approved size'
+);
 
 assert.doesNotMatch(html, /scene-vine-connector/, 'the artificial connector element must not remain');
 assert.doesNotMatch(css, /\.scene-vine-connector\s*\{/, 'connector-specific CSS must be removed');

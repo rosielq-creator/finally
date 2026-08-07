@@ -1,0 +1,21 @@
+# Plant Placement QA Control Sheet
+
+- Planned element: Panel 01 unchanged
+  - Responsible: `index.html`, `v2.css`
+  - Evidence: `qa/plant-placement-correction-desktop.png`, `qa/plant-placement-correction-mobile.png`, locked-section tests
+  - Status: matched
+- Planned element: Panels 02–03 plant starts farther right and remains continuous
+  - Responsible: `.scene-plant-unified` in `v2.css`
+  - Evidence: desktop/mobile final screenshots and `tests/photo-vine-connector.test.mjs`
+  - Status: matched
+- Planned element: Panels 04–06 plant uses half its former horizontal footprint from the original source
+  - Responsible: `.scene-plant-panels-4-6` and mobile background rules in `v2.css`
+  - Evidence: desktop/mobile final screenshots and `tests/panels-4-6-continuous-plant.test.mjs`
+  - Status: matched
+- Planned element: Flower/leaf/bud sequence retained across panels 04–06
+  - Responsible: desktop shared image and mobile sliced backgrounds in `v2.css`
+  - Evidence: desktop/mobile final screenshots
+  - Status: matched
+- Adjustment: derived a transparent-background PNG from the approved full-resolution source and clipped horizontal overflow
+  - Reason: shrinking the opaque RGB source exposed rectangular bands; transparency removes the bands without downsampling the plant
+  - Status: adjusted

@@ -13,6 +13,7 @@
 }
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 body {
   margin: 0;
@@ -280,14 +281,18 @@ h2 {
 .scene-plant-unified {
   position: absolute;
   top: -760px;
-  left: 50%;
+  left: 62%;
   z-index: 4;
   width: 100vw;
   max-width: none;
   height: 1520px;
   object-fit: fill;
   transform: translateX(-50%);
+  clip-path: inset(-1000px 0);
   pointer-events: none;
+}
+.about {
+  background: rgb(238, 234, 225);
 }
 .about .copy-block {
   margin-top: 11vh;
@@ -297,6 +302,7 @@ h2 {
 }
 .panel.artists {
   overflow: visible;
+  background: rgb(18, 18, 18);
 }
 .scene-branch {
   right: auto;
@@ -364,7 +370,7 @@ h2 {
   top: -190px;
   left: 50%;
   z-index: 2;
-  width: 100vw;
+  width: 50vw;
   max-width: none;
   height: 2730px;
   object-fit: fill;
@@ -664,14 +670,14 @@ h2 {
   }
   .work {
     min-height: 1120px;
-    overflow: hidden;
-    background-image: url("assets/growth/plant-panels-4-6-glass.png");
-    background-repeat: no-repeat;
-    background-position: center 0;
-    background-size: 100% 2800px;
+    overflow: visible;
   }
   .scene-plant-panels-4-6 {
-    display: none;
+    display: block;
+    top: 0;
+    left: 68%;
+    width: 50vw;
+    height: 2800px;
   }
   .work .copy-block {
     margin-top: 52px;
@@ -684,10 +690,6 @@ h2 {
   }
   .brands {
     min-height: 900px;
-    background-image: url("assets/growth/plant-panels-4-6-glass.png");
-    background-repeat: no-repeat;
-    background-position: center -1120px;
-    background-size: 100% 2800px;
   }
   .brand-columns {
     margin-top: 60px;
@@ -699,10 +701,6 @@ h2 {
   }
   .contact {
     min-height: 780px;
-    background-image: url("assets/growth/plant-panels-4-6-glass.png");
-    background-repeat: no-repeat;
-    background-position: center -2020px;
-    background-size: 100% 2800px;
   }
   .contact-grid {
     display: block;
