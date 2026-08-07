@@ -279,11 +279,14 @@ h2 {
 }
 .scene-plant-unified {
   position: absolute;
-  top: -780px;
-  right: 1.5%;
+  top: -760px;
+  left: 50%;
   z-index: 4;
-  width: min(63vw, 900px);
-  height: auto;
+  width: 100vw;
+  max-width: none;
+  height: 1520px;
+  object-fit: fill;
+  transform: translateX(-50%);
   pointer-events: none;
 }
 .about .copy-block {
@@ -662,13 +665,13 @@ h2 {
   .work {
     min-height: 1120px;
     overflow: hidden;
+    background-image: url("assets/growth/plant-panels-4-6-glass.png");
+    background-repeat: no-repeat;
+    background-position: center 0;
+    background-size: 100% 2800px;
   }
   .scene-plant-panels-4-6 {
-    top: 0;
-    left: 50%;
-    width: auto;
-    height: 2800px;
-    object-fit: contain;
+    display: none;
   }
   .work .copy-block {
     margin-top: 52px;
@@ -681,6 +684,10 @@ h2 {
   }
   .brands {
     min-height: 900px;
+    background-image: url("assets/growth/plant-panels-4-6-glass.png");
+    background-repeat: no-repeat;
+    background-position: center -1120px;
+    background-size: 100% 2800px;
   }
   .brand-columns {
     margin-top: 60px;
@@ -692,6 +699,10 @@ h2 {
   }
   .contact {
     min-height: 780px;
+    background-image: url("assets/growth/plant-panels-4-6-glass.png");
+    background-repeat: no-repeat;
+    background-position: center -2020px;
+    background-size: 100% 2800px;
   }
   .contact-grid {
     display: block;

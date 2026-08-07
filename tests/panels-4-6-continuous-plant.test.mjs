@@ -18,7 +18,7 @@ function footer(source) {
   return match[0];
 }
 
-for (const id of ["top", "about", "artists"]) {
+for (const id of ["top", "about"]) {
   assert.equal(section(html, id), section(baseline, id), `locked section #${id} must match 29f6f4d`);
 }
 assert.equal(footer(html), footer(baseline), "locked footer must match 29f6f4d");

@@ -6,7 +6,7 @@ const css = fs.readFileSync(new URL('../v2.css', import.meta.url), 'utf8');
 
 assert.match(
   html,
-  /<section class="panel panel-dark artists"[\s\S]*?<img class="scene-photo scene-plant-unified" src="assets\/growth\/glass-metal-plant-v2-transparent\.png"/,
+  /<section class="panel panel-dark artists"[\s\S]*?<img class="scene-photo scene-plant-unified" src="assets\/growth\/two-screen-continuous-glass-plant-v2\.png"/,
   'panel 3 must own the single unified cross-panel plant so it can extend upward across the boundary'
 );
 
