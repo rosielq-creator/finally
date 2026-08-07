@@ -6,19 +6,19 @@ const css = fs.readFileSync(new URL('../v2.css', import.meta.url), 'utf8');
 
 assert.match(
   html,
-  /<section class="panel panel-dark artists"[\s\S]*?<img class="scene-photo scene-plant-unified" src="assets\/growth\/two-screen-continuous-glass-plant-v2\.png"/,
-  'panel 3 must own the single unified cross-panel plant so it can extend upward across the boundary'
+  /<div class="cross-panel-plants"[^>]*>[\s\S]*?<img class="cross-panel-plant cross-panel-plant-2-3" src="assets\/growth\/glass-metal-plant-v2-transparent\.png"/,
+  'the dedicated overlay must own the single transparent plant across panels 2–3'
 );
 
 assert.match(
   css,
-  /\.scene-plant-unified\s*\{[\s\S]*?position:\s*absolute;[\s\S]*?z-index:\s*\d+;[\s\S]*?pointer-events:\s*none;/,
+  /\.cross-panel-plants\s*\{[\s\S]*?position:\s*absolute;[\s\S]*?z-index:\s*\d+;[\s\S]*?pointer-events:\s*none;/,
   'the unified plant must be a scoped non-interactive overlay'
 );
 assert.match(
   css,
-  /\.scene-plant-unified\s*\{[^}]*left:\s*62%;[^}]*width:\s*100vw;[^}]*height:\s*1520px;/s,
-  'panels 2–3 plant must move right while retaining its approved size'
+  /\.cross-panel-plant-2-3\s*\{[^}]*right:\s*4%;[^}]*height:\s*1400px;/s,
+  'panels 2–3 plant must retain the approved desktop anchor and scale'
 );
 
 assert.doesNotMatch(html, /scene-vine-connector/, 'the artificial connector element must not remain');
